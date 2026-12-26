@@ -1,0 +1,25 @@
+# Datasets & large binary artifacts
+*.csv
+*.zip
+*.pkl
+*.h5
+**/data/*.txt
+**/data/*.parquet
+
+# Jupyter & Python caches
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & secrets
+.env
+.env.*
+venv/
+.venv/
+env/
+ENV/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
