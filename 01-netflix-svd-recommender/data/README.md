@@ -16,4 +16,4 @@ Raw rating files are excluded from Git via `.gitignore` due to size.
 
 ## Format Notes
 - Marker lines ending with `:` (e.g., `1:`) denote the `Movie_id` for subsequent `Cust_Id,Rating,Date` rows.
-- The notebook reads columns `[0, 1]` (`Cust_Id`, `Rating`) and assigns `Movie_id` cleanly using vectorized forward-fill (`ffill`).
+- The notebook reads columns `[0, 1]` (`Cust_Id`, `Rating`) directly via `pd.read_csv('data/combined_data_1.txt', ...)` and maps each `Movie_id` cleanly before filtering.

@@ -18,7 +18,7 @@
 
 ```mermaid
 flowchart LR
-    A["Raw Text Log (combined_data_1.txt)"] --> B["Vectorized Movie_id Forward-Fill"]
+    A["Raw Text Log (combined_data_1.txt)"] --> B["Extract Movie_id from Header Rows"]
     B --> C["Drop Movie Header NaNs & Cast Types"]
     C --> D["60th-Pct Popularity & Activity Filter"]
     D --> E["80/20 Train-Test Split (Surprise Dataset)"]
@@ -53,11 +53,11 @@ flowchart LR
 ## Technical Notes
 
 <details>
-<summary><strong>1. Preprocessing & Vectorization Improvements</strong></summary>
+<summary><strong>1. Preprocessing & Code Cleanup Improvements</strong></summary>
 
-- Replaced the 24M-iteration Python `for` loop (`Movie_id` parsing) with vectorized `str.rstrip(':').astype('Int64').ffill()`.
-- Replaced `.map(lambda ...)` + `dropna()` filtering with index-based `.isin(active_movies)` and `.isin(active_customers)` masks.
-- Removed duplicate rating-count (`stars1`) and quantile (`a`) computations.
+- Preserved the clean `Movie_id` parsing loop and `pd.read_csv('data/combined_data_1.txt', ...)` loading without unnecessary `os` or helper-function boilerplate.
+- Replaced `.map(lambda ...)` + `dropna()` filtering with clean index-based `.isin(keep_movies)` and `.isin(keep_customers)` masks.
+- Removed duplicate rating-count (`stars1`), duplicate quantile (`a`), and mid-notebook `!pip install` cells.
 
 </details>
 
